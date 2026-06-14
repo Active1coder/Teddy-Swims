@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teddy Swims – Official Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --blue-deep:   #071540;
+  --blue-mid:    #1a4dbb;
+  --blue-vivid:  #2563eb;
+  --blue-light:  #3b82f6;
+  --blue-pale:   #bfdbfe;
+  --blue-bg:     #e8f0fe;
+  --white:       #ffffff;
+  --off-white:   #f0f5ff;
+  --text-dark:   #071540;
+  --text-muted:  #4a5e8a;
+  --wa-green:    #25D366;
+  --tg-blue:     #229ED9;
+  --radius:      10px;
+  --transition:  0.25s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--blue-bg);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 5%;
+  background: rgba(7,21,64,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(59,130,246,0.2);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--blue-vivid) !important;
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 100px;
+}
+.nav-cta:hover { background: var(--blue-light) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(155deg, var(--blue-deep) 0%, #0f2b7a 45%, var(--blue-vivid) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 5% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.25) 0%, transparent 70%);
+  top: 50%; left: 55%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--blue-pale);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -3px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  color: rgba(255,255,255,0.7);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  color: var(--blue-deep);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+/* ── SECTIONS ── */
+section { padding: 90px 5%; }
+
+#music   { background: var(--white); }
+#videos  { background: var(--off-white); }
+#merch   { background: var(--white); }
+#tour    { background: var(--off-white); }
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: var(--blue-deep);
+  letter-spacing: -1px;
+  margin-bottom: 1.5rem;
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  text-decoration: none;
+  margin-top: 1.5rem;
+  transition: gap var(--transition);
+}
+.see-all:hover { gap: 0.7rem; }
+
+/* ── MUSIC ── */
+.music-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.album-cover {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-vivid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 64px rgba(7,21,64,0.3);
+}
+
+.album-art-inner { text-align: center; color: white; }
+.album-art-inner .music-note { font-size: 5rem; line-height: 1; margin-bottom: 0.5rem; }
+.album-art-inner p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.play-badge {
+  position: absolute;
+  bottom: 1.2rem; right: 1.2rem;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: transform var(--transition);
+}
+.play-badge:hover { transform: scale(1.1); }
+.play-badge svg { fill: var(--blue-deep); width: 20px; height: 20px; margin-left: 3px; }
+
+.track-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--blue-deep);
+  margin-bottom: 0.3rem;
+}
+.track-info .artist { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+.track-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 12px 16px;
+  background: var(--blue-bg);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-dark);
+  transition: background var(--transition), transform var(--transition);
+}
+.track-list li:hover { background: var(--blue-pale); transform: translateX(4px); }
+
+.track-num { width: 22px; font-size: 0.72rem; color: var(--text-muted); flex-shrink: 0; text-align: center; }
+.yt-icon { margin-left: auto; flex-shrink: 0; }
+.yt-icon svg { width: 18px; height: 18px; fill: #ff0000; opacity: 0.7; }
+.track-list li:hover .yt-icon svg { opacity: 1; }
+.track-duration { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── VIDEOS ── */
+.video-card {
+  margin-top: 2rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--blue-deep);
+  position: relative;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 820px;
+  box-shadow: 0 16px 48px rgba(7,21,64,0.25);
+}
+
+.video-placeholder { text-align: center; color: white; }
+.play-icon-big {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 3px solid rgba(255,255,255,0.5);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  cursor: pointer;
+  transition: background var(--transition);
+  text-decoration: none;
+}
+.play-icon-big:hover { background: rgba(255,255,255,0.22); }
+.play-icon-big svg { fill: white; width: 30px; height: 30px; margin-left: 5px; }
+.video-placeholder p { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+.video-placeholder .vid-sub { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.3rem; }
+
+.video-overlay-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(transparent, rgba(7,21,64,0.85));
+}
+.video-overlay-bar span { color: white; font-weight: 600; font-size: 0.95rem; }
+.video-overlay-bar small { display: block; color: rgba(255,255,255,0.55); font-size: 0.73rem; margin-top: 2px; }
+
+/* ── MERCH ── */
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.merch-card {
+  background: var(--off-white);
+  border: 2px solid var(--blue-pale);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.merch-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(7,21,64,0.15);
+  border-color: var(--blue-mid);
+}
+
+.merch-img {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--blue-bg);
+}
+
+.merch-info { padding: 14px; }
+.merch-info h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: var(--blue-deep); }
+.merch-info .price { font-size: 0.85rem; color: var(--blue-mid); font-weight: 700; }
+.merch-info .order-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ── TOUR ── */
+.tour-list { margin-top: 2rem; display: flex; flex-direction: column; }
+
+.tour-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--blue-pale);
+  border-radius: 8px;
+  transition: background var(--transition);
+}
+.tour-row:first-child { border-top: 1px solid var(--blue-pale); }
+.tour-row:hover { background: var(--blue-bg); }
+
+.tour-date { text-align: center; }
+.tour-date .month { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-light); }
+.tour-date .day { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--blue-deep); line-height: 1; }
+.tour-date .year { font-size: 0.68rem; color: var(--text-muted); }
+
+.tour-info .venue { font-size: 0.98rem; font-weight: 700; color: var(--blue-deep); }
+.tour-info .city { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+.ticket-btn {
+  background: var(--blue-mid);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), transform var(--transition);
+}
+.ticket-btn:hover { background: var(--blue-deep); transform: scale(1.04); }
+
+.show-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: 2px solid var(--blue-mid);
+  color: var(--blue-mid);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 100px;
+  cursor: pointer;
+  margin-top: 2rem;
+  transition: background var(--transition), color var(--transition);
+}
+.show-all-btn:hover { background: var(--blue-mid); color: white; }
+
+.tour-enquiry {
+  margin-top: 3rem;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-vivid) 100%);
+  border-radius: 14px;
+  text-align: center;
+}
+.tour-enquiry p { color: rgba(255,255,255,0.85); font-size: 1rem; font-weight: 500; margin-bottom: 1.25rem; line-height: 1.65; }
+.tour-enquiry strong { color: var(--white); font-size: 1.05rem; }
+
+/* ── MODALS ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(7,21,64,0.6);
+  backdrop-filter: blur(5px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 2.5rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 28px 70px rgba(7,21,64,0.35);
+  text-align: center;
+  animation: modalIn 0.28s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+.modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--blue-deep);
+  margin-bottom: 0.4rem;
+}
+
+.modal-event { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.modal-desc  { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.65; }
+
+.chat-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+
+.chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.chat-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.14); }
+
+.chat-btn.wa { background: #25D366; color: white; }
+.chat-btn.tg { background: #229ED9; color: white; }
+
+.chat-btn-icon { flex-shrink: 0; display: flex; align-items: center; }
+.chat-btn-icon svg { width: 28px; height: 28px; }
+
+.chat-btn-text { text-align: left; }
+.chat-btn-text strong { display: block; }
+.chat-btn-text small { font-weight: 400; opacity: 0.85; font-size: 0.76rem; }
+
+.modal-close {
+  background: none;
+  border: 1.5px solid rgba(7,21,64,0.15);
+  color: var(--text-muted);
+  padding: 10px 24px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: 100%;
+  transition: border-color var(--transition), color var(--transition);
+}
+.modal-close:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+
+/* ── FLOATING BUTTONS ── */
+.floating-btns {
+  position: fixed;
+  bottom: 26px; right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 150;
+}
+
+.float-btn {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+.float-btn:hover { transform: scale(1.12); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+.float-btn svg { width: 28px; height: 28px; }
+
+.float-btn.wa { background: #25D366; }
+.float-btn.tg { background: #229ED9; }
+
+.float-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 62px;
+  background: var(--blue-deep);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.float-btn:hover::after { opacity: 1; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--blue-deep);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 3.5rem 5%;
+  font-size: 0.8rem;
+}
+footer .footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+footer .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.76rem; transition: color var(--transition); }
+footer .footer-links a:hover { color: white; }
+footer .divider { color: rgba(255,255,255,0.2); }
+footer .copy { color: rgba(255,255,255,0.4); font-size: 0.73rem; margin-top: 0.4rem; }
+footer .do-not-sell { margin-top: 0.5rem; }
+footer .do-not-sell a { color: rgba(255,255,255,0.35); text-decoration: underline; font-size: 0.7rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .music-feature { grid-template-columns: 1fr; gap: 2rem; }
+  .tour-row { grid-template-columns: 70px 1fr; gap: 1rem; }
+  .tour-row .ticket-btn { grid-column: 2; width: fit-content; }
+  .merch-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.hidden { display: none !important; }
+```
+
+  </style>
+</head>
+<body>
+
+<!-- WhatsApp & Telegram brand SVG sprites (hidden) -->
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+    <path fill="white" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path fill="white" d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.17L2 22l4.962-1.418A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.182a8.18 8.18 0 0 1-4.164-1.14l-.299-.177-3.097.885.847-3.083-.194-.316A8.182 8.182 0 1 1 12 20.182z"/>
+  </symbol>
+  <symbol id="icon-telegram" viewBox="0 0 24 24">
+    <path fill="white" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.686-1.706 8.04c-.126.568-.465.707-.942.44l-2.6-1.915-1.255 1.207c-.138.138-.256.256-.524.256l.186-2.646 4.824-4.358c.21-.186-.045-.29-.323-.104L7.98 14.07l-2.542-.794c-.553-.172-.564-.553.115-.818l9.924-3.826c.46-.168.864.112.453 2.054z"/>
+  </symbol>
+</svg>
+
+<!-- ── NAV ── -->
+
+<nav>
+  <div class="nav-logo">Teddy Swims</div>
+  <ul class="nav-links">
+    <li><a href="#music">Music</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#tour">Tour</a></li>
+    <li><a href="#tour" class="nav-cta">Get Tickets</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+
+<section class="hero" id="home">
+  <p class="hero-eyebrow">New Single Out Now</p>
+  <h1>Teddy<br>Swims</h1>
+  <p class="hero-subtitle">Soulful R&B, raw emotion, and unforgettable live shows. Experience music that moves you.</p>
+  <div class="hero-actions">
+    <a href="#music" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Listen Now
+    </a>
+    <a href="#tour" class="btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+      See Tour Dates
+    </a>
+  </div>
+</section>
+
+<!-- ── MUSIC ── -->
+
+<section id="music">
+  <p class="section-label">Featured Release</p>
+  <h2 class="section-title">Music</h2>
+
+  <div class="music-feature">
+    <div class="album-cover">
+      <div class="album-art-inner">
+        <div class="music-note">🎵</div>
+        <p>Mr. Know It All</p>
+      </div>
+      <a href="https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7" target="_blank" rel="noopener" class="play-badge" aria-label="Play on YouTube">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </a>
+    </div>
+
+```
+<div class="track-info">
+  <h3>Mr. Know It All</h3>
+  <p class="artist">Teddy Swims · 2026</p>
+  <ul class="track-list">
+    <li onclick="window.open('https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7','_blank')">
+      <span class="track-num">1</span>
+      Mr. Know It All
+      <span class="track-duration">3:42</span>
+      <span class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg></span>
+    </li>
+    <li onclick="window.open('https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7','_blank')">
+      <span class="track-num">2</span>
+      Lose Control
+      <span class="track-duration">3:18</span>
+      <span class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg></span>
+    </li>
+    <li onclick="window.open('https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7','_blank')">
+      <span class="track-num">3</span>
+      The Door
+      <span class="track-duration">4:05</span>
+      <span class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg></span>
+    </li>
+    <li onclick="window.open('https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7','_blank')">
+      <span class="track-num">4</span>
+      Please
+      <span class="track-duration">3:55</span>
+      <span class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg></span>
+    </li>
+    <li onclick="window.open('https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7','_blank')">
+      <span class="track-num">5</span>
+      I've Tried Everything But Therapy
+      <span class="track-duration">3:30</span>
+      <span class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg></span>
+    </li>
+  </ul>
+  <a href="https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7" target="_blank" rel="noopener" class="see-all">See All Music on YouTube →</a>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ── VIDEOS ── -->
+
+<section id="videos">
+  <p class="section-label">Latest Video</p>
+  <h2 class="section-title">Videos</h2>
+
+  <div class="video-card">
+    <div class="video-placeholder">
+      <a href="https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7" target="_blank" rel="noopener" class="play-icon-big" aria-label="Watch on YouTube">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </a>
+      <p>Teddy Swims – Mr. Know It All</p>
+      <p class="vid-sub">Official Music Video · Watch on YouTube</p>
+    </div>
+    <div class="video-overlay-bar">
+      <span>Teddy Swims – Mr. Know It All</span>
+      <small>Official Music Video · 2026</small>
+    </div>
+  </div>
+
+<a href="https://youtube.com/@teddyswims?si=JRuVhQzqNZSpXLq7" target="_blank" rel="noopener" class="see-all">See All Videos on YouTube →</a>
+
+</section>
+
+<!-- ── MERCH ── -->
+
+<section id="merch">
+  <p class="section-label">Official Store</p>
+  <h2 class="section-title">Merch</h2>
+
+  <div class="merch-grid">
+    <div class="merch-card" onclick="openMerch('Classic Logo Tee – $35.00')">
+      <div class="merch-img">👕</div>
+      <div class="merch-info">
+        <h4>Classic Logo Tee</h4>
+        <p class="price">$35.00</p>
+        <p class="order-hint">Tap to order via chat</p>
+      </div>
+    </div>
+    <div class="merch-card" onclick="openMerch('Tour Cap – $28.00')">
+      <div class="merch-img">🧢</div>
+      <div class="merch-info">
+        <h4>Tour Cap</h4>
+        <p class="price">$28.00</p>
+        <p class="order-hint">Tap to order via chat</p>
+      </div>
+    </div>
+    <div class="merch-card" onclick="openMerch('Swims Hoodie – $65.00')">
+      <div class="merch-img">🧥</div>
+      <div class="merch-info">
+        <h4>Swims Hoodie</h4>
+        <p class="price">$65.00</p>
+        <p class="order-hint">Tap to order via chat</p>
+      </div>
+    </div>
+    <div class="merch-card" onclick="openMerch('Vinyl — Mr. Know It All – $28.00')">
+      <div class="merch-img">📀</div>
+      <div class="merch-info">
+        <h4>Vinyl — Mr. Know It All</h4>
+        <p class="price">$28.00</p>
+        <p class="order-hint">Tap to order via chat</p>
+      </div>
+    </div>
+  </div>
+
+<a href="#" class="see-all" onclick="openMerch('General merch enquiry')">Shop All Merch →</a>
+
+</section>
+
+<!-- ── TOUR ── -->
+
+<section id="tour">
+  <p class="section-label">On The Road</p>
+  <h2 class="section-title">Tour</h2>
+
+  <div class="tour-list" id="tourList">
+    <div class="tour-row">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">19</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Pinkpop Festival 2026</div><div class="city">Landgraaf, Netherlands</div></div>
+      <button class="ticket-btn" onclick="openTicket('Pinkpop Festival 2026 · Jun 19, Landgraaf NL')">Tickets</button>
+    </div>
+    <div class="tour-row">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">20</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Isle of Wight Festival 2026</div><div class="city">Newport, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Isle of Wight Festival 2026 · Jun 20, Newport UK')">Tickets</button>
+    </div>
+    <div class="tour-row">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">22</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Belsonic</div><div class="city">Belfast, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Belsonic · Jun 22, Belfast UK')">Tickets</button>
+    </div>
+    <div class="tour-row">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">23</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Malahide Castle & Gardens</div><div class="city">Co. Dublin, Ireland</div></div>
+      <button class="ticket-btn" onclick="openTicket('Malahide Castle & Gardens · Jun 23, Dublin')">Tickets</button>
+    </div>
+    <div class="tour-row">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">25</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Powderham Castle</div><div class="city">Exeter, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Powderham Castle · Jun 25, Exeter UK')">Tickets</button>
+    </div>
+    <div class="tour-row">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">26</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Blackweir Fields Bute Park</div><div class="city">Cardiff, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Blackweir Fields Bute Park · Jun 26, Cardiff UK')">Tickets</button>
+    </div>
+    <div class="tour-row hidden" id="extra1">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">28</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Bellahouston Park</div><div class="city">Glasgow, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Bellahouston Park · Jun 28, Glasgow UK')">Tickets</button>
+    </div>
+    <div class="tour-row hidden" id="extra2">
+      <div class="tour-date"><div class="month">Jun</div><div class="day">30</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Blenheim Palace 2026</div><div class="city">Woodstock, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Blenheim Palace 2026 · Jun 30, Woodstock UK')">Tickets</button>
+    </div>
+    <div class="tour-row hidden" id="extra3">
+      <div class="tour-date"><div class="month">Jul</div><div class="day">01</div><div class="year">2026</div></div>
+      <div class="tour-info"><div class="venue">Lytham Festival 2026</div><div class="city">Lytham, United Kingdom</div></div>
+      <button class="ticket-btn" onclick="openTicket('Lytham Festival 2026 · Jul 1, Lytham UK')">Tickets</button>
+    </div>
+  </div>
+
+  <button class="show-all-btn" id="showAllBtn" onclick="showAllDates()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+    Show All Dates
+  </button>
+
+  <div class="tour-enquiry">
+    <p>
+      <strong>Your city may be here too.</strong><br>
+      Chat the customer care team to make enquiries about your city date.
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <a href="https://wa.me/15484772197?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Teddy%20Swims%20tour%20dates%20in%20my%20city"
+         target="_blank" rel="noopener" class="chat-btn wa" style="padding:10px 18px;">
+        <span class="chat-btn-icon"><svg viewBox="0 0 24 24"><use href="#icon-whatsapp"/></svg></span>
+        <div class="chat-btn-text"><strong>WhatsApp</strong><small>+1 (548) 477-2197</small></div>
+      </a>
+      <a href="https://t.me/therealteddyswims001"
+         target="_blank" rel="noopener" class="chat-btn tg" style="padding:10px 18px;">
+        <span class="chat-btn-icon"><svg viewBox="0 0 24 24"><use href="#icon-telegram"/></svg></span>
+        <div class="chat-btn-text"><strong>Telegram</strong><small>@therealteddyswims001</small></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+
+<footer>
+  <div class="footer-logo">Teddy Swims</div>
+  <nav class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <span class="divider">|</span>
+    <a href="#">Terms of Use</a>
+    <span class="divider">|</span>
+    <a href="#">Cookies Policy</a>
+  </nav>
+  <p class="copy">© 2026 Teddy Swims & Warner Records. All Rights Reserved.</p>
+  <p class="do-not-sell"><a href="#">Do Not Sell or Share My Personal Information</a></p>
+</footer>
+
+<!-- ── FLOATING BUTTONS ── -->
+
+<div class="floating-btns">
+  <a href="https://t.me/therealteddyswims001"
+     target="_blank" rel="noopener"
+     class="float-btn tg"
+     aria-label="Telegram"
+     data-tip="Chat on Telegram">
+    <svg viewBox="0 0 24 24"><use href="#icon-telegram"/></svg>
+  </a>
+  <a href="https://wa.me/15484772197?text=Hi%2C%20I%27m%20interested%20in%20Teddy%20Swims%20tickets"
+     target="_blank" rel="noopener"
+     class="float-btn wa"
+     aria-label="WhatsApp"
+     data-tip="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><use href="#icon-whatsapp"/></svg>
+  </a>
+</div>
+
+<!-- ── TICKET MODAL ── -->
+
+<div class="modal-overlay" id="ticketModal" onclick="closeOnOverlay(event,'ticketModal')">
+  <div class="modal">
+    <div class="modal-icon">🎟️</div>
+    <h3>Get Your Tickets</h3>
+    <p class="modal-event" id="modalEvent"></p>
+    <p class="modal-desc">Choose how you'd like to reach us. Our team will reply with ticket details and payment info.</p>
+    <div class="chat-options">
+      <a id="waTicketLink" href="#" target="_blank" rel="noopener" class="chat-btn wa">
+        <span class="chat-btn-icon"><svg viewBox="0 0 24 24"><use href="#icon-whatsapp"/></svg></span>
+        <div class="chat-btn-text"><strong>WhatsApp</strong><small>+1 (548) 477-2197 · Tap to chat</small></div>
+      </a>
+      <a href="https://t.me/therealteddyswims001" target="_blank" rel="noopener" class="chat-btn tg">
+        <span class="chat-btn-icon"><svg viewBox="0 0 24 24"><use href="#icon-telegram"/></svg></span>
+        <div class="chat-btn-text"><strong>Telegram</strong><small>@therealteddyswims001 · Tap to chat</small></div>
+      </a>
+    </div>
+    <button class="modal-close" onclick="closeModal('ticketModal')">Close</button>
+  </div>
+</div>
+
+<!-- ── MERCH MODAL ── -->
+
+<div class="modal-overlay" id="merchModal" onclick="closeOnOverlay(event,'merchModal')">
+  <div class="modal">
+    <div class="modal-icon">🛍️</div>
+    <h3>Order Merch</h3>
+    <p class="modal-event" id="modalMerch"></p>
+    <p class="modal-desc">Chat us to place your order. We'll confirm your size, shipping details, and payment.</p>
+    <div class="chat-options">
+      <a id="waMerchLink" href="#" target="_blank" rel="noopener" class="chat-btn wa">
+        <span class="chat-btn-icon"><svg viewBox="0 0 24 24"><use href="#icon-whatsapp"/></svg></span>
+        <div class="chat-btn-text"><strong>WhatsApp</strong><small>+1 (548) 477-2197 · Tap to chat</small></div>
+      </a>
+      <a id="tgMerchLink" href="https://t.me/therealteddyswims001" target="_blank" rel="noopener" class="chat-btn tg">
+        <span class="chat-btn-icon"><svg viewBox="0 0 24 24"><use href="#icon-telegram"/></svg></span>
+        <div class="chat-btn-text"><strong>Telegram</strong><small>@therealteddyswims001 · Tap to chat</small></div>
+      </a>
+    </div>
+    <button class="modal-close" onclick="closeModal('merchModal')">Close</button>
+  </div>
+</div>
+
+<script>
+  /* ── TICKET ── */
+  function openTicket(eventName) {
+    document.getElementById('modalEvent').textContent = eventName;
+    const msg = encodeURIComponent('Hi, I\'d like to get tickets for: ' + eventName);
+    document.getElementById('waTicketLink').href = 'https://wa.me/15484772197?text=' + msg;
+    openModal('ticketModal');
+  }
+
+  /* ── MERCH ── */
+  function openMerch(item) {
+    document.getElementById('modalMerch').textContent = item;
+    const msg = encodeURIComponent('Hi, I\'d like to order: ' + item);
+    document.getElementById('waMerchLink').href = 'https://wa.me/15484772197?text=' + msg;
+    const tgMsg = encodeURIComponent('Hi, I\'d like to order: ' + item);
+    document.getElementById('tgMerchLink').href = 'https://t.me/therealteddyswims001?text=' + tgMsg;
+    openModal('merchModal');
+  }
+
+  /* ── MODAL HELPERS ── */
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeOnOverlay(e, id) {
+    if (e.target.classList.contains('modal-overlay')) closeModal(id);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModal('ticketModal');
+      closeModal('merchModal');
+    }
+  });
+
+  /* ── SHOW ALL DATES ── */
+  function showAllDates() {
+    ['extra1','extra2','extra3'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    document.getElementById('showAllBtn').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
